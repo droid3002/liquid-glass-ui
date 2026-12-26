@@ -43,7 +43,7 @@
 
     // ── Colorful blurred liquid blobs behind the glass ──
     [self addBlobWithColor:[UIColor purpleColor]         alpha:0.28 radius:260 at:CGPointMake(0.55, -0.10)];
-    [self addBlobWithColor:[UIColor pinkColor]           alpha:0.24 radius:300 at:CGPointMake(0.85, 0.30)];
+    [self addBlobWithColor:[UIColor.systemPinkColor]     alpha:0.24 radius:300 at:CGPointMake(0.85, 0.30)];
     [self addBlobWithColor:[UIColor cyanColor]           alpha:0.26 radius:240 at:CGPointMake(0.20, 0.55)];
     [self addBlobWithColor:[UIColor.orangeColor]         alpha:0.22 radius:280 at:CGPointMake(0.75, 0.75)];
     [self addBlobWithColor:[UIColor.systemGreenColor]    alpha:0.20 radius:220 at:CGPointMake(0.10, 0.85)];
@@ -96,7 +96,7 @@
     [_searchCard addSubview:_searchTextView];
 
     // ── Bento-grid app tiles ──
-    NSDictionary *tileSpecs[] = {
+    NSArray *tileSpecs = @[
         @{@"icon": @"calendar", @"title": @"Calendar", @"w": @(2), @"h": @(1)},
         @{@"icon": @"camera", @"title": @"Camera", @"w": @(1), @"h": @(1)},
         @{@"icon": @"photos", @"title": @"Photos", @"w": @(1), @"h": @(1)},
@@ -109,7 +109,7 @@
         @{@"icon": @"clock", @"title": @"Clock", @"w": @(1), @"h": @(1)},
         @{@"icon": @"note", @"title": @"Notes", @"w": @(1), @"h": @(1)},
         @{@"icon": @"tv", @"title": @"TV", @"w": @(1), @"h": @(1)},
-    };
+    ];
 
     for (NSDictionary *spec in tileSpecs) {
         AppTileView *tile = [[AppTileView alloc] initWithIconName:spec[@"icon"]
@@ -201,7 +201,7 @@
     CGFloat headerBottom = _searchCard.frame.origin.y + _searchCard.frame.size.height + gap;
 
     NSUInteger tileIndex = 0;
-    NSDictionary *tileSpecs[] = {
+    NSArray *tileSpecs = @[
         @{@"icon": @"calendar", @"title": @"Calendar", @"w": @(2), @"h": @(1)},
         @{@"icon": @"camera", @"title": @"Camera", @"w": @(1), @"h": @(1)},
         @{@"icon": @"photos", @"title": @"Photos", @"w": @(1), @"h": @(1)},
@@ -214,7 +214,7 @@
         @{@"icon": @"clock", @"title": @"Clock", @"w": @(1), @"h": @(1)},
         @{@"icon": @"note", @"title": @"Notes", @"w": @(1), @"h": @(1)},
         @{@"icon": @"tv", @"title": @"TV", @"w": @(1), @"h": @(1)},
-    };
+    ];
 
     for (NSDictionary *spec in tileSpecs) {
         NSInteger wCols = [spec[@"w"] integerValue];
@@ -277,7 +277,7 @@
         CATransform3D t = CATransform3DIdentity;
         t = CATransform3DTranslate(t, dx, dy, 0);
         t = CATransform3DScale(t, scale, scale, 1);
-        blob.transform = t;
+        blob.transform = CATransform3DGetAffineTransform(t);
     }
 }
 
