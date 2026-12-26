@@ -1,0 +1,51 @@
+name: Build Liquid Glass UI (.deb)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile and package .deb
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install packaging tools (dpkg-deb)
+        run: brew install dpkg >/dev/null 2>&1 || true
+
+      - name: Select latest Xcode
+        run: |
+          # GitHub macOS runners ship several Xcode versions; pick the newest.
+          XCODE_PATH=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -n1)
+          if [ -z "$XCODE_PATH" ]; then
+            echo "No Xcode.app found at /Applications"; exit 1
+          fi
+          echo "Using $XCODE_PATH"
+          sudo xcode-select -switch "$XCODE_PATH/Contents/Developer"
+          xcodebuild -version
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          echo "THEOS_PACKAGE_VERSION=1.0.0-1" >> "$GITHUB_ENV"
+
+      - name: Build deb package
+        run: make package
+        env:
+          THEOS: "$HOME/theos"
+          SDKROOT: iphoneos
+
+      - name: List produced debs
+        run: ls -lh *.deb
+
+      - name: Upload deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquid-glass-ui-deb
+          path: |
+            *.deb
+          retention-days: 30

@@ -1,0 +1,12 @@
+Package: com.opencode.liquidglass
+Name: Liquid Glass UI
+Version: 1.0.0-1
+Section: User Interface
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0)
+Maintainer: OpenCode <opencode@example.com>
+Description: A fullscreen, iOS 26–inspired liquid glass alternative UI for jailbroken iOS.
+ Frosted-glass panels, vivid blurred blobs, a bento-grid tile layout, glossy
+ specular highlights, and vibrancy-text throughout. Built with Theos and
+ packaged as a deb for Cydia / Sileo / Installer.
+Homepage: https://github.com/opencode/liquid-glass-ui
