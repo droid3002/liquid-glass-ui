@@ -17,6 +17,7 @@
     UIImageView *_searchIconView;
     UILabel *_searchTextView;
     BOOL _layoutDone;
+    CADisplayLink *_displayLink;
 }
 @end
 
@@ -140,8 +141,8 @@
                                                   repeats:YES];
 
     // ── Floating blob animation ──
-    CADisplayLink *link = [CADisplayLink displayLinkWithTarget:self selector:@selector(animateBlobs)];
-    [link addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
+    _displayLink = [CADisplayLink displayLinkWithTarget:self selector:@selector(animateBlobs)];
+    [_displayLink addToRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
 }
 
 - (void)addBlobWithColor:(UIColor *)color alpha:(CGFloat)alpha radius:(CGFloat)radius at:(CGPoint)relative {
@@ -267,10 +268,21 @@
     _dateLabel.text = [[dateFmt stringFromDate:[NSDate date]] capitalizedString];
 }
 
+- (void)dealloc {
+    [_displayLink invalidate];
+    _displayLink = nil;
+    [_clockTimer invalidate];
+    _clockTimer = nil;
+    [_blobs removeAllObjects];
+    [super dealloc];
+}
+
 - (void)animateBlobs {
+    if (!_blobs || !_displayLink || _displayLink.isPaused) return;
     _blobTime += 0.012f;
     for (NSInteger i = 0; i < _blobs.count; i++) {
         BlobView *blob = _blobs[i];
+        if (!blob) continue;
         CGFloat dx = sinf(_blobTime + i) * 40.0f;
         CGFloat dy = cosf(_blobTime * 0.7f + i * 1.3f) * 30.0f;
         CGFloat scale = 1.0f + sinf(_blobTime + i * 2.0f) * 0.06f;
