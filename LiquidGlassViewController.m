@@ -42,11 +42,11 @@
     [self.view.layer insertSublayer:_gradientLayer atIndex:0];
 
     // ── Colorful blurred liquid blobs behind the glass ──
-    [self addBlobWithColor:[UIColor purpleColor]         alpha:0.28 radius:260 at:CGPointMake(0.55, -0.10)];
-    [self addBlobWithColor:[UIColor.systemPinkColor]     alpha:0.24 radius:300 at:CGPointMake(0.85, 0.30)];
-    [self addBlobWithColor:[UIColor cyanColor]           alpha:0.26 radius:240 at:CGPointMake(0.20, 0.55)];
-    [self addBlobWithColor:[UIColor.orangeColor]         alpha:0.22 radius:280 at:CGPointMake(0.75, 0.75)];
-    [self addBlobWithColor:[UIColor.systemGreenColor]    alpha:0.20 radius:220 at:CGPointMake(0.10, 0.85)];
+    [self addBlobWithColor:[UIColor colorWithRed:0.5 green:0.0 blue:0.5 alpha:1.0] alpha:0.28 radius:260 at:CGPointMake(0.55, -0.10)];
+    [self addBlobWithColor:[UIColor colorWithRed:1.0 green:0.0 blue:1.0 alpha:1.0] alpha:0.24 radius:300 at:CGPointMake(0.85, 0.30)];
+    [self addBlobWithColor:[UIColor colorWithRed:0.0 green:1.0 blue:1.0 alpha:1.0] alpha:0.26 radius:240 at:CGPointMake(0.20, 0.55)];
+    [self addBlobWithColor:[UIColor colorWithRed:1.0 green:0.5 blue:0.0 alpha:1.0] alpha:0.22 radius:280 at:CGPointMake(0.75, 0.75)];
+    [self addBlobWithColor:[UIColor colorWithRed:0.0 green:1.0 blue:0.0 alpha:1.0] alpha:0.20 radius:220 at:CGPointMake(0.10, 0.85)];
 
     // ── Scrollable content area ──
     _scrollView = [[UIScrollView alloc] initWithFrame:self.view.bounds];
