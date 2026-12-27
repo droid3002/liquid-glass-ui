@@ -1,5 +1,4 @@
 #import <UIKit/UIKit.h>
-#import "GlassPanelView.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -7,9 +6,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) UIImageView *iconView;
 @property (nonatomic, strong) UILabel *titleLabel;
+@property (nonatomic, copy) NSString *urlScheme;
 
 - (instancetype)initWithIconName:(NSString *)iconName
-                          title:(NSString *)title;
+                          title:(NSString *)title
+                     urlScheme:(NSString *)urlScheme;
 
 @end
 
