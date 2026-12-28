@@ -25,7 +25,7 @@
     [super viewDidLoad];
     self.view.backgroundColor = UIColor.systemBackgroundColor;
     _layoutDone = NO;
-    _isIPad = (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad);
+    _isIPad = ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad);
 
     // ── Background: soft pastel gradient with depth ──
     _gradientLayer = [CAGradientLayer layer];
@@ -165,7 +165,7 @@
                                    bounds.size.width - margin * 2, _isIPad ? 80 : 66);
     _searchIconView.frame = CGRectMake(24, 22, _isIPad ? 44 : 34, _isIPad ? 44 : 34);
     _searchTextView.frame = CGRectMake(_isIPad ? 82 : 64, 20,
-                                       _searchCard.bounds.size.width - _isIPad ? 106 : 84,
+                                       _searchCard.bounds.size.width - (_isIPad ? 106 : 84),
                                        _isIPad ? 44 : 34);
 
     // ── Bento-grid tile placement ──
